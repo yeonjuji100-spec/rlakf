@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실습실 & 장비 예약 - DMU BOOTCAMP</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/reservation.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation Bar -->
+        <header class="top-navbar">
+            <div style="display: flex; align-items: center;">
+                <button id="sidebar-toggle" class="btn-toggle"><i class="fa-solid fa-bars"></i></button>
+                <div class="navbar-logo">
+                    <div class="navbar-logo-icon">D</div>
+                    <div class="navbar-logo-text">
+                        <span class="univ">동양미래대학교</span>
+                        <span class="dept">반도체부트캠프사업단</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="navbar-menu">
+                <a href="index.html">HOME</a>
+                <a href="introduce.html">사업단 소개</a>
+                <a href="education.html">교육과정안내/신청</a>
+                <a href="reservation.html" class="active">교육시설장비</a>
+                <a href="community.html">커뮤니티</a>
+                <a href="recruitment.html">채용정보</a>
+            </nav>
+            <div class="user-profile">
+                <div class="user-avatar">연</div>
+                <div class="user-info">
+                    <p>연주님</p>
+                    <span>반도체공학과</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1 class="page-title">실습실 & 장비 예약</h1>
+            </header>
+
+            <div class="reservation-grid">
+                <!-- Lab Reservation -->
+                <section class="card lab-section">
+                    <h2 class="section-title"><i class="fa-solid fa-door-open"></i> 실습실 타임라인 스케줄러</h2>
+                    <div class="date-picker">
+                        <i class="fa-solid fa-chevron-left"></i>
+                        <span>2026. 06. 18 (목)</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+
+                    <div class="timeline-container">
+                        <div class="timeline-header">
+                            <div class="room-name">실습실</div>
+                            <div class="time-slots">
+                                <span>오전 (09:00~13:00)</span>
+                                <span>오후 (14:00~18:00)</span>
+                                <span>야간 (19:00~22:00)</span>
+                            </div>
+                        </div>
+
+                        <!-- Room 1 -->
+                        <div class="timeline-row">
+                            <div class="room-name">4호관 203호<br><small>(반도체설계실)</small></div>
+                            <div class="time-slots">
+                                <div class="slot available" onclick="toggleSlot(this)">예약 가능</div>
+                                <div class="slot booked">예약 완료</div>
+                                <div class="slot available" onclick="toggleSlot(this)">예약 가능</div>
+                            </div>
+                        </div>
+
+                        <!-- Room 2 -->
+                        <div class="timeline-row">
+                            <div class="room-name">4호관 205호<br><small>(PLC제어실)</small></div>
+                            <div class="time-slots">
+                                <div class="slot booked">예약 완료</div>
+                                <div class="slot booked">예약 완료</div>
+                                <div class="slot available" onclick="toggleSlot(this)">예약 가능</div>
+                            </div>
+                        </div>
+
+                        <!-- Room 3 -->
+                        <div class="timeline-row">
+                            <div class="room-name">4호관 208호<br><small>(오픈랩/캡스톤)</small></div>
+                            <div class="time-slots">
+                                <div class="slot available" onclick="toggleSlot(this)">예약 가능</div>
+                                <div class="slot available" onclick="toggleSlot(this)">예약 가능</div>
+                                <div class="slot available" onclick="toggleSlot(this)">예약 가능</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="action-bar">
+                        <button class="btn btn-primary" id="btn-reserve-lab">선택한 시간 예약하기</button>
+                    </div>
+                </section>
+
+                <!-- Equipment Reservation -->
+                <section class="card equip-section">
+                    <h2 class="section-title"><i class="fa-solid fa-microscope"></i> 고가 기자재 대여 현황</h2>
+                    
+                    <div class="equip-list">
+                        <!-- Equip 1 -->
+                        <div class="equip-item">
+                            <div class="equip-icon"><i class="fa-solid fa-camera"></i></div>
+                            <div class="equip-info">
+                                <h3>산업용 머신비전 카메라 (Basler)</h3>
+                                <p>AI 불량 검출 실습용</p>
+                                <span class="status-badge available">대여 가능 (3/5)</span>
+                            </div>
+                            <button class="btn btn-outline" onclick="openQrModal('산업용 머신비전 카메라')">예약</button>
+                        </div>
+
+                        <!-- Equip 2 -->
+                        <div class="equip-item">
+                            <div class="equip-icon"><i class="fa-solid fa-robot"></i></div>
+                            <div class="equip-info">
+                                <h3>다관절 로봇암 키트 (Doosan)</h3>
+                                <p>반도체 웨이퍼 이송 실습용</p>
+                                <span class="status-badge booked">대여 불가 (0/2)</span>
+                            </div>
+                            <button class="btn btn-outline disabled" disabled>예약</button>
+                        </div>
+
+                        <!-- Equip 3 -->
+                        <div class="equip-item">
+                            <div class="equip-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                            <div class="equip-info">
+                                <h3>고성능 GPU 딥러닝 노트북</h3>
+                                <p>비전 AI 모델 학습용</p>
+                                <span class="status-badge available">대여 가능 (1/3)</span>
+                            </div>
+                            <button class="btn btn-outline" onclick="openQrModal('고성능 GPU 딥러닝 노트북')">예약</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- QR Modal -->
+    <div class="modal-overlay" id="qr-modal">
+        <div class="modal card qr-modal-content">
+            <div class="modal-header">
+                <h3>기자재 대여 예약 완료</h3>
+                <button class="close-btn" onclick="closeQrModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" style="text-align: center;">
+                <p><strong><span id="modal-equip-name"></span></strong></p>
+                <p class="sub-text">예약이 확정되었습니다. 기자재실 방문 시 아래 QR코드를 제시해주세요.</p>
+                
+                <div class="qr-code-placeholder">
+                    <i class="fa-solid fa-qrcode"></i>
+                </div>
+                <p class="expiry">QR 코드 유효시간: <span style="color: var(--neon-pink);">09:59</span></p>
+            </div>
+            <div class="modal-footer" style="justify-content: center;">
+                <button class="btn btn-primary" onclick="closeQrModal()">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/reservation.js"></script>
+</body>
+</html>

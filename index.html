@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>동양미래대학교 반도체부트캠프 대시보드</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation Bar -->
+        <header class="top-navbar blue-nav">
+            <div style="display: flex; align-items: center;">
+                <button id="sidebar-toggle" class="btn-toggle"><i class="fa-solid fa-bars"></i></button>
+                <div class="navbar-logo">
+                    <div class="navbar-logo-icon">D</div>
+                    <div class="navbar-logo-text">
+                        <span class="univ">동양미래대학교</span>
+                        <span class="dept">반도체부트캠프사업단</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="navbar-menu">
+                <a href="index.html" class="active">HOME</a>
+                <a href="introduce.html">사업단 소개</a>
+                <a href="education.html">교육과정안내/신청</a>
+                <a href="reservation.html">교육시설장비</a>
+                <a href="community.html">커뮤니티</a>
+                <a href="recruitment.html">채용정보</a>
+            </nav>
+            <div class="user-profile">
+                <div class="user-avatar" style="background-color: #fff; color: #0d47a1;">동</div>
+                <div class="user-info">
+                    <p>로그인</p>
+                    <span>동양미래대학교</span>
+                </div>
+            </div>
+        </header>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Main Header Removed as per new design -->
+
+                <!-- Hero Banner -->
+                <section class="banner-section" style="margin: -2rem -3rem 2rem -3rem; padding-top: 2rem;">
+                    <div class="hero-banner" style="background-color: #0d47a1; position: relative; overflow: hidden;">
+                        <img src="assets/img/banner.png" alt="동양미래대학교 반도체 인재양성" style="width: 100%; display: block; object-fit: cover;">
+                        
+                        <!-- Navigation Arrows (mockup) -->
+                        <div style="position: absolute; left: 2rem; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 3; color: white;">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </div>
+                        <div style="position: absolute; right: 2rem; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 3; color: white;">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </div>
+                </section>
+
+            <!-- Widgets Area -->
+            <div class="dashboard-grid">
+                <!-- Allowance Calculator -->
+                <section class="widget card">
+                    <h3 class="section-title"><i class="fa-solid fa-sack-dollar"></i> 나의 부트캠프 수당 계산기</h3>
+                    <div class="calculator-container">
+                        <label class="calc-label"><input type="checkbox" class="calc-cb" value="5"> 특강 1회 참여 (5만 원)</label>
+                        <label class="calc-label"><input type="checkbox" class="calc-cb" value="20"> 프로젝트 이수 (20만 원)</label>
+                        <label class="calc-label"><input type="checkbox" class="calc-cb" value="50"> 마이크로디그리 완료 (50만 원)</label>
+                        <div class="calc-result" style="margin-top: 1.5rem; padding: 1rem; background: rgba(0,0,0,0.03); border-radius: 8px; border: 1px solid rgba(0,0,0,0.1);">
+                            <p style="font-size: 1.1rem; color: var(--text-sub);">연주님이 이번 달 받을 수 있는 예상 수당:</p>
+                            <p style="font-size: 1.5rem; font-weight: bold; color: var(--neon-cyan);" id="allowance-total">💰 총 0만 원!</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- My Tech Tree Progress -->
+                <section class="widget card">
+                    <h3 class="section-title"><i class="fa-solid fa-chart-line"></i> 나의 마이크로디그리 진척도</h3>
+                    <div class="progress-container">
+                        <div class="progress-info">
+                            <span>마이크로디그리과정 (C# 기초 등)</span>
+                            <span>100%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 100%; background: var(--neon-cyan)"></div></div>
+                        
+                        <div class="progress-info" style="margin-top: 1rem;">
+                            <span>몰입형 교육 (PLC실무)</span>
+                            <span>50%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 50%; background: var(--neon-cyan)"></div></div>
+                        
+                        <div class="progress-info" style="margin-top: 1rem;">
+                            <span>기타 교육과정 (반도체장비S/W실무)</span>
+                            <span>0%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 0%; background: var(--neon-pink)"></div></div>
+                    </div>
+                    <div class="widget-action">
+                        <a href="education.html" style="color: var(--neon-cyan); font-size: 0.9rem;">테크트리 이어서 보기 &rarr;</a>
+                    </div>
+                </section>
+
+                <!-- Recommendation -->
+                <section class="widget card" id="recommendation-widget">
+                    <h3 class="section-title"><i class="fa-solid fa-star"></i> 추천 교육과정</h3>
+                    <ul class="recommendation-list">
+                        <li>
+                            <div class="course-icon"><i class="fa-solid fa-code"></i></div>
+                            <div class="course-info">
+                                <h4>몰입형 교육(PLC실무)</h4>
+                                <p>현재 진척도에 가장 알맞은 필수 강의!</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="course-icon" style="color: var(--neon-pink);"><i class="fa-solid fa-robot"></i></div>
+                            <div class="course-info">
+                                <h4>반도체장비S/W실무</h4>
+                                <p>C# 기초 등 마이크로디그리 이수자 추천</p>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Calendar Widget -->
+                <section class="widget card">
+                    <h3 class="section-title"><i class="fa-regular fa-calendar"></i> 부트캠프 일정</h3>
+                    <div class="calendar-wrapper">
+                        <!-- Simple mockup calendar -->
+                        <div class="calendar-header">
+                            <i class="fa-solid fa-chevron-left"></i>
+                            <span>2026년 6월</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                        <div class="calendar-body">
+                            <div class="cal-days">
+                                <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+                            </div>
+                            <div class="cal-dates">
+                                <!-- Dummy dates -->
+                                <span class="fade">31</span><span>1</span><span class="active">2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+                                <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
+                                <span>14</span><span>15</span><span class="event">16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+                                <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
+                                <span>28</span><span>29</span><span>30</span><span class="fade">1</span><span class="fade">2</span><span class="fade">3</span><span class="fade">4</span>
+                            </div>
+                        </div>
+                        <div class="calendar-legend">
+                            <div><span class="dot event-dot"></span> 특강/신청일</div>
+                            <div><span class="dot active-dot"></span> 장비 반납일</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick Links -->
+                <section class="widget card">
+                    <h3 class="section-title"><i class="fa-solid fa-bolt"></i> 퀵 링크</h3>
+                    <div class="quick-links">
+                        <a href="reservation.html" class="quick-link-item">
+                            <i class="fa-solid fa-microscope"></i>
+                            <span>실습 장비 예약하기</span>
+                        </a>
+                        <a href="community.html" class="quick-link-item">
+                            <i class="fa-solid fa-bullhorn"></i>
+                            <span>최신 공지사항</span>
+                        </a>
+                        <a href="community.html" class="quick-link-item">
+                            <i class="fa-solid fa-users"></i>
+                            <span>합격/취업 후기</span>
+                        </a>
+                        <a href="#" class="quick-link-item">
+                            <i class="fa-solid fa-circle-question"></i>
+                            <span>자주 묻는 질문(FAQ)</span>
+                        </a>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- 3 Second Test Section -->
+            <section id="test-section" class="widget card" style="margin-top: 2rem; padding: 3rem; text-align: center; border: 1px solid var(--neon-cyan);">
+                <h3 class="section-title" style="justify-content: center;"><i class="fa-solid fa-magnifying-glass"></i> 나에게 맞는 코스 찾기 3초 테스트</h3>
+                
+                <div id="test-questions" style="max-width: 600px; margin: 0 auto; text-align: left;">
+                    <div class="question-group" style="margin-bottom: 2rem;">
+                        <p style="font-size: 1.2rem; font-weight: bold; margin-bottom: 1rem; color: var(--neon-cyan);">Q1. 어떤 분야가 더 흥미로우신가요?</p>
+                        <label class="radio-label"><input type="radio" name="q1" value="sw"> 나는 코딩이 더 재밌다 (C# 등 소프트웨어)</label>
+                        <label class="radio-label"><input type="radio" name="q1" value="hw"> 나는 하드웨어가 더 재밌다 (PLC, 제어)</label>
+                    </div>
+                    <div class="question-group" style="margin-bottom: 2rem;">
+                        <p style="font-size: 1.2rem; font-weight: bold; margin-bottom: 1rem; color: var(--neon-cyan);">Q2. 선호하는 학습 스타일은?</p>
+                        <label class="radio-label"><input type="radio" name="q2" value="basic"> 나는 기초부터 탄탄히 다지고 싶다</label>
+                        <label class="radio-label"><input type="radio" name="q2" value="project"> 바로 실전 프로젝트를 하고 싶다</label>
+                    </div>
+                    <div style="text-align: center;">
+                        <button class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.2rem;" onclick="submitTestInline()">결과 확인하기</button>
+                    </div>
+                </div>
+                
+                <div id="test-result" style="display: none; padding: 2rem; margin-top: 2rem; background: rgba(0,240,255,0.1); border-radius: 8px;">
+                    <p style="font-size: 1.3rem; margin-bottom: 1.5rem;" id="test-result-text"></p>
+                    <button class="btn btn-pink" onclick="document.getElementById('recommendation-widget').scrollIntoView({behavior:'smooth', block:'center'})">추천 과정 확인하러 가기</button>
+                </div>
+            </section>
+
+            <footer id="footer-intro" style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); color: var(--text-sub); font-size: 0.9rem; line-height: 1.8;">
+                <h3 style="color: var(--text-main); font-size: 1.2rem; margin-bottom: 1rem;">동양미래대학교 반도체부트캠프사업단</h3>
+                <p>미래를 밝히는 반도체 인재양성, 동양미래대학교 반도체부트캠프사업단입니다.</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 1rem; margin-bottom: 1rem;">
+                    <div>
+                        <strong><i class="fa-solid fa-location-dot"></i> 오시는 길</strong><br>
+                        08221 서울시 구로구 경인로 445 ([구]고척동 62-160)<br>
+                        동양미래대학교 4호관 2층 203호
+                    </div>
+                    <div>
+                        <strong><i class="fa-solid fa-phone"></i> 문의처</strong><br>
+                        TEL: 02-2610-1700<br>
+                        FAX: 02-2688-5494
+                    </div>
+                </div>
+                <div style="margin-top: 2rem; text-align: center; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 1rem;">
+                    <p>COPYRIGHT(c) DONGYANG MIRAE UNIVERSITY. ALL RIGHTS RESERVED.</p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

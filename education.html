@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>교육 신청 & 로드맵 - DMU BOOTCAMP</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/techtree.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation Bar -->
+        <header class="top-navbar">
+            <div style="display: flex; align-items: center;">
+                <button id="sidebar-toggle" class="btn-toggle"><i class="fa-solid fa-bars"></i></button>
+                <div class="navbar-logo">
+                    <div class="navbar-logo-icon">D</div>
+                    <div class="navbar-logo-text">
+                        <span class="univ">동양미래대학교</span>
+                        <span class="dept">반도체부트캠프사업단</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="navbar-menu">
+                <a href="index.html">HOME</a>
+                <a href="introduce.html">사업단 소개</a>
+                <a href="education.html" class="active">교육과정안내/신청</a>
+                <a href="reservation.html">교육시설장비</a>
+                <a href="community.html">커뮤니티</a>
+                <a href="recruitment.html">채용정보</a>
+            </nav>
+            <div class="user-profile">
+                <div class="user-avatar">연</div>
+                <div class="user-info">
+                    <p>연주님</p>
+                    <span>반도체공학과</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1 class="page-title">교육 신청 & 로드맵</h1>
+            </header>
+
+            <!-- Tech Tree Section -->
+            <section class="card techtree-card">
+                <div class="techtree-header">
+                    <h2 class="section-title"><i class="fa-solid fa-network-wired"></i> 나의 부트캠프 테크트리</h2>
+                    <div class="techtree-legend">
+                        <span><div class="legend-node completed"></div> 이수 완료</span>
+                        <span><div class="legend-node recommended"></div> 추천 (현재 수강 가능)</span>
+                        <span><div class="legend-node locked"></div> 미해금</span>
+                    </div>
+                </div>
+
+                <div class="techtree-container" id="techtree-container">
+                    <!-- SVG lines will be drawn here by JS -->
+                    <svg class="techtree-svg" id="techtree-svg"></svg>
+                    
+                    <!-- Nodes -->
+                    <!-- Level 1: Basics -->
+                    <div class="tree-level">
+                        <div class="tree-node completed" id="node-csharp" data-tooltip="C# 기초 문법 및 활용 능력 습득">
+                            <i class="fa-solid fa-code"></i>
+                            <span>C# 프로그래밍</span>
+                        </div>
+                        <div class="tree-node completed" id="node-mcu" data-tooltip="마이크로컨트롤러 하드웨어 제어 원리">
+                            <i class="fa-solid fa-microchip"></i>
+                            <span>마이크로컨트롤러</span>
+                        </div>
+                    </div>
+
+                    <!-- Level 2: Intermediate -->
+                    <div class="tree-level">
+                        <div class="tree-node recommended pulse-animation" id="node-plc" data-tooltip="[추천] 산업용 장비 제어를 위한 PLC 실무">
+                            <i class="fa-solid fa-server"></i>
+                            <span>몰입형(PLC실무)</span>
+                        </div>
+                        <div class="tree-node locked" id="node-layout" data-tooltip="반도체 레이아웃 및 회로 설계">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span>몰입형(레이아웃설계)</span>
+                        </div>
+                    </div>
+
+                    <!-- Level 3: Advanced -->
+                    <div class="tree-level">
+                        <div class="tree-node locked" id="node-equip" data-tooltip="반도체 공정 장비 제어 S/W 구현">
+                            <i class="fa-solid fa-robot"></i>
+                            <span>반도체장비S/W실무</span>
+                        </div>
+                        <div class="tree-node locked" id="node-ai" data-tooltip="반도체 공정장비 실무">
+                            <i class="fa-solid fa-eye"></i>
+                            <span>몰입형(공정장비실무)</span>
+                        </div>
+                    </div>
+
+                    <!-- Level 4: Project -->
+                    <div class="tree-level">
+                        <div class="tree-node locked final-node" id="node-capstone" data-tooltip="실전 종합 캡스톤 디자인 프로젝트">
+                            <i class="fa-solid fa-trophy"></i>
+                            <span>캡스톤 디자인</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Course List Area -->
+            <section class="widget" style="margin-top: 3rem;">
+                <h2 class="section-title"><i class="fa-solid fa-list"></i> 반도체 부트캠프 교육과정 프로그램</h2>
+                <p style="color: var(--text-sub); margin-bottom: 2rem;">부트캠프 교육과정 프로그램은 크게 마이크로디그리, 몰입형, 기타 교육과정으로 이루어짐</p>
+                
+                <div class="tabs" style="margin-bottom: 2rem;">
+                    <button class="tab-btn active" onclick="switchCourseTab(0)">마이크로디그리 과정</button>
+                    <button class="tab-btn" onclick="switchCourseTab(1)">몰입형 교육과정</button>
+                    <button class="tab-btn" onclick="switchCourseTab(2)">기타 교육과정</button>
+                </div>
+
+                <div class="course-list grid-layout" style="grid-template-columns: 1fr;">
+                    <!-- 마이크로디그리 내용 -->
+                    <div id="course-tab-0" class="card course-card course-tab-content" style="display: block;">
+                        <h3 style="color: var(--neon-cyan); margin-bottom: 1rem; border-bottom: 1px solid rgba(0, 240, 255, 0.2); padding-bottom: 0.5rem;">마이크로디그리 과정 안내</h3>
+                        <ul style="color: var(--text-sub); line-height: 1.8; margin-bottom: 1.5rem; padding-left: 1.5rem;">
+                            <li>반도체 관련 정규 교과목(교과형)과 단기 집중교육교과목(몰입형)의 혼합형 교육과정으로 구성</li>
+                            <li>반도체 설비 유지보수 및 집적회로 설계 관련 반도체 실무 테크니션 양성을 목표로 마이크로디그리 교육과정을 개발</li>
+                            <li>마이크로디그리 교육과정은 초급, 중급, 고급 총 10개 교육과정으로 운영</li>
+                        </ul>
+                        
+                        <div style="background: rgba(255,255,255,0.02); padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem; border-left: 4px solid var(--neon-cyan);">
+                            <h4 style="color: var(--text-main); margin-bottom: 0.5rem;">[초급] 반도체공정 및 설비기초 / 반도체소자 및 공정기초</h4>
+                            <p style="color: var(--text-sub); font-size: 0.9rem;"><strong>교육 목표:</strong> 반도체의 물리적 특성을 이해하고 기본적인 소자를 학습, 반도체 산업의 메모리를 이해하고 기본적인 반도체 공정 및 설비를 학습</p>
+                        </div>
+                        
+                        <div style="background: rgba(255,255,255,0.02); padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem; border-left: 4px solid var(--neon-cyan);">
+                            <h4 style="color: var(--text-main); margin-bottom: 0.5rem;">[중급] 반도체설비자동화 / 반도체장비제어 / 반도체설비운용 / 반도체설비유지보수 / 반도체레이아웃설계 / 반도체공정측정분석</h4>
+                            <p style="color: var(--text-sub); font-size: 0.9rem;"><strong>교육 목표:</strong> 반도체설비를 자동화 및 제어, 운용, 유지보수하기 위한 기초 지식과 실무 역량을 갖춘 인재 양성</p>
+                        </div>
+                        
+                        <div style="background: rgba(255,255,255,0.02); padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--neon-cyan);">
+                            <h4 style="color: var(--text-main); margin-bottom: 0.5rem;">[고급] 반도체장비S/W운용 / 반도체설비설계</h4>
+                            <p style="color: var(--text-sub); font-size: 0.9rem;"><strong>교육 목표:</strong> 반도체장비 제어 소프트웨어를 운영하고, 유지보수 할 수 있는 실무 역량을 갖추며 설비를 구성하는 도면을 이해하는 인재 양성</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 몰입형 내용 -->
+                    <div id="course-tab-1" class="card course-card course-tab-content" style="display: none;">
+                        <h3 style="color: var(--neon-pink); margin-bottom: 1rem; border-bottom: 1px solid rgba(255, 0, 127, 0.2); padding-bottom: 0.5rem;">몰입형 교육과정 안내</h3>
+                        <p style="color: var(--text-sub); margin-bottom: 1rem;">방학 기간 등을 활용한 단기 집중 실무 교육 (마이크로디그리에 포함 또는 독립 이수 가능)</p>
+                        <table style="width: 100%; border-collapse: collapse; text-align: center; color: var(--text-main); font-size: 0.9rem;">
+                            <thead>
+                                <tr style="border-bottom: 2px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2);">
+                                    <th style="padding: 1rem;">교과목명</th>
+                                    <th style="padding: 1rem;">학년</th>
+                                    <th style="padding: 1rem;">시간</th>
+                                    <th style="padding: 1rem;">학점</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <td style="padding: 1rem; color: var(--neon-pink);">협동로봇오퍼레이션 실무</td><td>2, 3학년</td><td>45</td><td>3</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <td style="padding: 1rem; color: var(--neon-pink);">PLC 실무</td><td>3학년</td><td>45</td><td>3</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <td style="padding: 1rem; color: var(--neon-pink);">반도체장비유지보수 실무</td><td>2학년</td><td>30</td><td>2</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <td style="padding: 1rem; color: var(--neon-pink);">반도체위험물관리 실무</td><td>2, 3학년</td><td>45</td><td>3</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <td style="padding: 1rem; color: var(--neon-pink);">반도체레이아웃설계 실무</td><td>2, 3학년</td><td>45</td><td>3</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <td style="padding: 1rem; color: var(--neon-pink);">반도체공정장비 실무</td><td>2학년</td><td>30</td><td>2</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 1rem; color: var(--neon-pink);">반도체장비S/W 실무</td><td>2, 3학년</td><td>45</td><td>3</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- 기타 교육과정 내용 -->
+                    <div id="course-tab-2" class="card course-card course-tab-content" style="display: none;">
+                        <h3 style="color: var(--text-main); margin-bottom: 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.2); padding-bottom: 0.5rem;">기타 교육과정 안내</h3>
+                        <p style="color: var(--text-sub); margin-bottom: 1rem;">현재 등록된 기타 교육과정이 없습니다.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Enrollment Modal -->
+    <div class="modal-overlay" id="enroll-modal">
+        <div class="modal card">
+            <div class="modal-header">
+                <h3>교육과정 신청</h3>
+                <button class="close-btn" onclick="closeEnrollModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p><strong><span id="modal-course-name"></span></strong> 과정에 신청하시겠습니까?</p>
+                <p class="sub-text">종합정보시스템 연동으로 인적사항이 자동 기입됩니다.</p>
+                
+                <div class="form-group" style="margin-top: 1.5rem;">
+                    <label>신청 동기 (간략히)</label>
+                    <textarea rows="3" placeholder="예: 반도체 장비 제어 분야 취업을 위해 본 과정이 꼭 필요합니다."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" style="border: 1px solid var(--text-sub);" onclick="closeEnrollModal()">취소</button>
+                <button class="btn btn-pink" onclick="submitEnroll()">제출하기</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/education.js"></script>
+</body>
+</html>

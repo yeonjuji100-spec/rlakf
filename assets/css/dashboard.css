@@ -1,0 +1,313 @@
+/* Dashboard specific styles */
+
+/* Banner Section */
+.banner-section {
+    margin-bottom: 2rem;
+}
+
+.dday-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, var(--surface-color) 0%, #f1f5f9 100%);
+    border: 2px solid var(--neon-pink);
+    position: relative;
+    overflow: hidden;
+    padding: 2.5rem;
+}
+
+/* Glitch border effect simulation */
+.dday-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    box-shadow: inset 0 0 20px rgba(255, 0, 127, 0.4);
+    pointer-events: none;
+}
+
+.alert-badge {
+    background-color: var(--neon-pink);
+    color: var(--bg-color);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 1rem;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 0, 127, 0.7); }
+    70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255, 0, 127, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 0, 127, 0); }
+}
+
+.banner-content h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.banner-content p {
+    color: var(--text-sub);
+    margin-bottom: 1rem;
+}
+
+.countdown {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--neon-pink);
+    text-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
+}
+
+.time-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgba(0,0,0,0.05);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    min-width: 80px;
+}
+
+.time-box small {
+    font-size: 0.8rem;
+    color: var(--text-sub);
+    text-shadow: none;
+    font-weight: normal;
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+/* Progress */
+.progress-container {
+    margin-bottom: 1.5rem;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+}
+
+.progress-bar {
+    height: 8px;
+    background-color: rgba(0,0,0,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease-in-out;
+}
+
+/* Recommendation */
+.recommendation-list li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: rgba(0,0,0,0.03);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    transition: var(--transition);
+}
+
+.recommendation-list li:hover {
+    background-color: rgba(0,0,0,0.08);
+    transform: translateX(5px);
+}
+
+.course-icon {
+    width: 48px;
+    height: 48px;
+    background-color: rgba(0,0,0,0.05);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--neon-cyan);
+}
+
+.course-info h4 {
+    margin-bottom: 0.2rem;
+}
+
+.course-info p {
+    font-size: 0.85rem;
+    color: var(--text-sub);
+}
+
+/* Calendar */
+.calendar-wrapper {
+    text-align: center;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.calendar-header i {
+    cursor: pointer;
+    padding: 0.5rem;
+    color: var(--text-sub);
+}
+
+.calendar-header i:hover {
+    color: var(--neon-cyan);
+}
+
+.cal-days, .cal-dates {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.cal-days span {
+    font-size: 0.8rem;
+    color: var(--text-sub);
+    padding-bottom: 0.5rem;
+}
+
+.cal-dates span {
+    padding: 0.5rem;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.cal-dates span:hover:not(.fade) {
+    background-color: rgba(0,0,0,0.05);
+}
+
+.cal-dates .fade {
+    color: rgba(0,0,0,0.2);
+}
+
+.cal-dates .active {
+    background-color: var(--neon-cyan);
+    color: #fff;
+    font-weight: bold;
+}
+
+.cal-dates .event {
+    border: 2px solid var(--neon-pink);
+    color: var(--neon-pink);
+    font-weight: bold;
+}
+
+.calendar-legend {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--text-sub);
+}
+
+.dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.event-dot { background-color: var(--neon-pink); }
+.active-dot { background-color: var(--neon-cyan); }
+
+/* Quick Links */
+.quick-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.quick-link-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background-color: rgba(0,0,0,0.03);
+    border-radius: 8px;
+    text-align: center;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+.quick-link-item i {
+    font-size: 2rem;
+    color: var(--neon-cyan);
+    margin-bottom: 1rem;
+}
+
+.quick-link-item:hover {
+    background-color: rgba(0,240,255,0.05);
+    border-color: rgba(0,240,255,0.3);
+    transform: translateY(-3px);
+}
+
+/* Calculator & Test Modal Additions */
+.calc-label, .radio-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.calc-label input, .radio-label input {
+    width: 1.2rem;
+    height: 1.2rem;
+    accent-color: var(--neon-cyan);
+    cursor: pointer;
+}
+
+/* Mobile Responsive */
+@media (max-width: 1024px) {
+    .dday-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .countdown {
+        font-size: 1.5rem;
+    }
+    
+    .time-box {
+        min-width: 60px;
+        padding: 0.5rem;
+    }
+}

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>선배 꿀팁 & 커뮤니티 - DMU BOOTCAMP</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/community.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation Bar -->
+        <header class="top-navbar">
+            <div style="display: flex; align-items: center;">
+                <button id="sidebar-toggle" class="btn-toggle"><i class="fa-solid fa-bars"></i></button>
+                <div class="navbar-logo">
+                    <div class="navbar-logo-icon">D</div>
+                    <div class="navbar-logo-text">
+                        <span class="univ">동양미래대학교</span>
+                        <span class="dept">반도체부트캠프사업단</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="navbar-menu">
+                <a href="index.html">HOME</a>
+                <a href="introduce.html">사업단 소개</a>
+                <a href="education.html">교육과정안내/신청</a>
+                <a href="reservation.html">교육시설장비</a>
+                <a href="community.html" class="active">커뮤니티</a>
+                <a href="recruitment.html">채용정보</a>
+            </nav>
+            <div class="user-profile">
+                <div class="user-avatar">연</div>
+                <div class="user-info">
+                    <p>연주님</p>
+                    <span>반도체공학과</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="community-header main-header" style="justify-content: flex-start; gap: 2rem;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <h1 class="page-title">선배 꿀팁 & 커뮤니티</h1>
+                </div>
+                <div class="tabs" style="margin-left: auto;">
+                    <button class="tab-btn active" onclick="switchTab('reviews')">합격/취업 후기 피드</button>
+                    <button class="tab-btn" onclick="switchTab('projects')">프로젝트 갤러리</button>
+                    <button class="tab-btn" onclick="switchTab('qna')">익명 Q&A</button>
+                </div>
+            </header>
+
+            <div class="tab-content" id="content-reviews" style="display: block;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <!-- Filter -->
+                    <div class="filter-tags">
+                        <span class="tag active">#전체</span>
+                        <span class="tag">#취업성공</span>
+                        <span class="tag">#과정추천</span>
+                        <span class="tag">#질문</span>
+                    </div>
+                    <button class="btn btn-pink" id="btn-write-tip"><i class="fa-solid fa-pen-to-square"></i> 꿀팁 작성하기</button>
+                </div>
+
+                <!-- Feed Grid (Firestore Data will be loaded here) -->
+                <div class="feed-grid" id="feed-grid">
+                    <div style="text-align: center; color: var(--text-sub); grid-column: 1/-1; padding: 3rem;">
+                        <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <p>게시글을 불러오는 중입니다...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="content-projects" style="display: none;">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h2 style="font-size: 2rem; color: var(--text-main);">갤러리</h2>
+                </div>
+                <div class="gallery-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+                    <!-- Project 1 -->
+                    <div class="card" style="padding: 0; overflow: hidden; border: 1px solid rgba(0,0,0,0.1); border-radius: 4px; box-shadow: none;">
+                        <img src="https://picsum.photos/seed/dmu1/400/250" alt="Gallery Image 1" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+                        <div style="padding: 1.5rem;">
+                            <p style="color: var(--text-sub); font-size: 0.85rem; margin-bottom: 0.5rem;">2026-01-28</p>
+                            <h3 style="font-size: 1.1rem; color: var(--text-main); line-height: 1.4;">몰입형 교육(PLC실무)_2026.01.27~01.28_7&8일차</h3>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="card" style="padding: 0; overflow: hidden; border: 1px solid rgba(0,0,0,0.1); border-radius: 4px; box-shadow: none;">
+                        <img src="https://picsum.photos/seed/dmu2/400/250" alt="Gallery Image 2" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+                        <div style="padding: 1.5rem;">
+                            <p style="color: var(--text-sub); font-size: 0.85rem; margin-bottom: 0.5rem;">2026-01-26</p>
+                            <h3 style="font-size: 1.1rem; color: var(--text-main); line-height: 1.4;">몰입형 교육(PLC실무)_2026.01.23, 01.26_5&6일차</h3>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 3 -->
+                    <div class="card" style="padding: 0; overflow: hidden; border: 1px solid rgba(0,0,0,0.1); border-radius: 4px; box-shadow: none;">
+                        <img src="https://picsum.photos/seed/dmu3/400/250" alt="Gallery Image 3" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+                        <div style="padding: 1.5rem;">
+                            <p style="color: var(--text-sub); font-size: 0.85rem; margin-bottom: 0.5rem;">2026-01-22</p>
+                            <h3 style="font-size: 1.1rem; color: var(--text-main); line-height: 1.4;">몰입형 교육(PLC실무)_2026.01.21~01.22_3&4일차</h3>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="card" style="padding: 0; overflow: hidden; border: 1px solid rgba(0,0,0,0.1); border-radius: 4px; box-shadow: none;">
+                        <img src="https://picsum.photos/seed/dmu4/400/250" alt="Gallery Image 4" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+                        <div style="padding: 1.5rem;">
+                            <p style="color: var(--text-sub); font-size: 0.85rem; margin-bottom: 0.5rem;">2026-01-18</p>
+                            <h3 style="font-size: 1.1rem; color: var(--text-main); line-height: 1.4;">몰입형 교육(반도체장비유지보수)_2026.01.17~01.18</h3>
+                        </div>
+                    </div>
+
+                    <!-- Project 5 -->
+                    <div class="card" style="padding: 0; overflow: hidden; border: 1px solid rgba(0,0,0,0.1); border-radius: 4px; box-shadow: none;">
+                        <img src="https://picsum.photos/seed/dmu5/400/250" alt="Gallery Image 5" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+                        <div style="padding: 1.5rem;">
+                            <p style="color: var(--text-sub); font-size: 0.85rem; margin-bottom: 0.5rem;">2026-01-15</p>
+                            <h3 style="font-size: 1.1rem; color: var(--text-main); line-height: 1.4;">몰입형 교육(반도체레이아웃설계)_2026.01.14~01.15</h3>
+                        </div>
+                    </div>
+
+                    <!-- Project 6 -->
+                    <div class="card" style="padding: 0; overflow: hidden; border: 1px solid rgba(0,0,0,0.1); border-radius: 4px; box-shadow: none;">
+                        <img src="https://picsum.photos/seed/dmu6/400/250" alt="Gallery Image 6" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+                        <div style="padding: 1.5rem;">
+                            <p style="color: var(--text-sub); font-size: 0.85rem; margin-bottom: 0.5rem;">2026-01-10</p>
+                            <h3 style="font-size: 1.1rem; color: var(--text-main); line-height: 1.4;">신입생 오리엔테이션 및 부트캠프 발대식</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="content-qna" style="display: none;">
+                <div class="card" style="text-align: center; padding: 4rem 2rem; color: var(--text-sub);">
+                    <i class="fa-solid fa-person-digging" style="font-size: 4rem; margin-bottom: 1rem; color: var(--neon-cyan);"></i>
+                    <h2>익명 Q&A 게시판 준비 중입니다</h2>
+                    <p>학생들의 자유로운 질의응답을 위한 공간이 곧 오픈됩니다.</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Write Post Modal -->
+    <div class="modal-overlay" id="write-modal">
+        <div class="modal card">
+            <div class="modal-header">
+                <h3>선배 꿀팁 작성하기</h3>
+                <button class="close-btn" id="close-write-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-sub);">평점 (1~5점)</label>
+                    <select id="post-rating" style="width: 100%; padding: 0.8rem; background: var(--bg-dark); border: 1px solid rgba(255,255,255,0.1); color: var(--text-main); border-radius: 4px;">
+                        <option value="5">★★★★★ (5점 - 최고예요)</option>
+                        <option value="4">★★★★☆ (4점 - 좋아요)</option>
+                        <option value="3">★★★☆☆ (3점 - 보통이에요)</option>
+                        <option value="2">★★☆☆☆ (2점 - 아쉬워요)</option>
+                        <option value="1">★☆☆☆☆ (1점 - 별로예요)</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-sub);">내용</label>
+                    <textarea id="post-content" rows="5" placeholder="부트캠프 수강 후기나 꿀팁을 동기/후배들에게 공유해주세요!" style="width: 100%; padding: 0.8rem; background: var(--bg-dark); border: 1px solid rgba(255,255,255,0.1); color: var(--text-main); border-radius: 4px; resize: vertical;"></textarea>
+                </div>
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-sub);">해시태그 (선택)</label>
+                    <input type="text" id="post-tags" placeholder="예: 취업성공, 과정추천 (쉼표로 구분)" style="width: 100%; padding: 0.8rem; background: var(--bg-dark); border: 1px solid rgba(255,255,255,0.1); color: var(--text-main); border-radius: 4px;">
+                </div>
+            </div>
+            <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 1rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem;">
+                <button class="btn" style="border: 1px solid var(--text-sub);" id="btn-cancel-write">취소</button>
+                <button class="btn btn-pink" id="btn-submit-post">등록하기</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/community.js"></script>
+    <script>
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+            // Remove active class from buttons
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            // Show selected content and activate button
+            document.getElementById('content-' + tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

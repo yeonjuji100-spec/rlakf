@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>채용정보 - DMU BOOTCAMP</title>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/community.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation Bar -->
+        <header class="top-navbar">
+            <div style="display: flex; align-items: center;">
+                <button id="sidebar-toggle" class="btn-toggle"><i class="fa-solid fa-bars"></i></button>
+                <div class="navbar-logo">
+                    <div class="navbar-logo-icon">D</div>
+                    <div class="navbar-logo-text">
+                        <span class="univ">동양미래대학교</span>
+                        <span class="dept">반도체부트캠프사업단</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="navbar-menu">
+                <a href="index.html">HOME</a>
+                <a href="introduce.html">사업단 소개</a>
+                <a href="education.html">교육과정안내/신청</a>
+                <a href="reservation.html">교육시설장비</a>
+                <a href="community.html">커뮤니티</a>
+                <a href="recruitment.html" class="active">채용정보</a>
+            </nav>
+            <div class="user-profile">
+                <div class="user-avatar">연</div>
+                <div class="user-info">
+                    <p>연주님</p>
+                    <span>반도체공학과</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1 class="page-title">채용정보</h1>
+            </header>
+
+            <section class="widget card" style="padding: 2rem;">
+                <!-- Table Structure matching the reference site roughly -->
+                <table style="width: 100%; border-collapse: collapse; text-align: center; color: var(--text-main);">
+                    <thead>
+                        <tr style="border-bottom: 2px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2);">
+                            <th style="padding: 1rem;">번호</th>
+                            <th style="padding: 1rem; width: 60%;">제목</th>
+                            <th style="padding: 1rem;">작성자</th>
+                            <th style="padding: 1rem;">등록일</th>
+                            <th style="padding: 1rem;">조회수</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="5" style="padding: 4rem; color: var(--text-sub);">조회된 결과가 없습니다.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <!-- Pagination -->
+                <div style="display: flex; justify-content: center; align-items: center; gap: 0.5rem; margin-top: 3rem;">
+                    <a href="#" class="btn btn-outline-cyan" style="padding: 0.5rem 1rem;">처음</a>
+                    <a href="#" class="btn btn-outline-cyan" style="padding: 0.5rem 1rem;">이전</a>
+                    <a href="#" class="btn btn-pink" style="padding: 0.5rem 1rem;">1</a>
+                    <a href="#" class="btn btn-outline-cyan" style="padding: 0.5rem 1rem;">다음</a>
+                    <a href="#" class="btn btn-outline-cyan" style="padding: 0.5rem 1rem;">맨끝</a>
+                </div>
+            </section>
+            
+            <footer style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); color: var(--text-sub); font-size: 0.9rem; line-height: 1.8;">
+                <h3 style="color: var(--text-main); font-size: 1.2rem; margin-bottom: 1rem;">동양미래대학교 반도체부트캠프사업단</h3>
+                <p>미래를 밝히는 반도체 인재양성, 동양미래대학교 반도체부트캠프사업단입니다.</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 1rem; margin-bottom: 1rem;">
+                    <div>
+                        <strong><i class="fa-solid fa-location-dot"></i> 오시는 길</strong><br>
+                        08221 서울시 구로구 경인로 445 ([구]고척동 62-160)<br>
+                        동양미래대학교 4호관 2층 203호
+                    </div>
+                    <div>
+                        <strong><i class="fa-solid fa-phone"></i> 문의처</strong><br>
+                        TEL: 02-2610-1700<br>
+                        FAX: 02-2688-5494
+                    </div>
+                </div>
+                <div style="margin-top: 2rem; text-align: center; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 1rem;">
+                    <p>COPYRIGHT(c) DONGYANG MIRAE UNIVERSITY. ALL RIGHTS RESERVED.</p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
